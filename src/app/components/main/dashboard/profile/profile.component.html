@@ -1,0 +1,46 @@
+<div class="profile-card">
+  <div class="header-right">
+    <div class="headerWrapper">
+      <button [matMenuTriggerFor]="beforeMenu" class="btn-unset button1">
+        <img [src]="currentUser.src ? currentUser.src : 'assets/img/user.png'">
+        <div class="username">{{currentUser.name}}<div class="status">{{currentUser.status}}
+          </div>
+        </div>
+      </button>
+    </div>
+    <mat-icon>
+
+      <div class="bookmarkWrapper">
+        <button class="btn-unset button2" (click)="openBookmarks()" matTooltipPosition="above" *ngIf="!isOpen">
+          <img class="header-menu-img" src="assets/svg/color_939295/bookmark_filled.svg">
+        </button>
+        <button class="btn-unset button2" (click)="closeBookmarks()" matTooltipPosition="above" *ngIf="isOpen">
+          <img class="header-menu-img" src="assets/svg/color_939295/bookmark_filled.svg">
+        </button>
+
+      </div>
+    </mat-icon>
+
+  </div>
+
+  <mat-menu #beforeMenu="matMenu" xPosition="before">
+    <button mat-menu-item (click)="openProfileSettings()">
+      <mat-icon>
+        <img class="header-menu-img" src="assets/svg/color_d1d2d3/account.svg">
+      </mat-icon>
+      Profile Settings
+    </button>
+    <button mat-menu-item (click)="openAccountSettings()">
+      <mat-icon>
+        <img class="header-menu-img" src="assets/svg/color_d1d2d3/settings.svg">
+      </mat-icon>
+      Account Settings
+    </button>
+    <button mat-menu-item (click)="logout()">
+      <mat-icon>
+        <img class="header-menu-img" src="assets/svg/color_d1d2d3/logout.svg">
+      </mat-icon>
+      Logout
+    </button>
+  </mat-menu>
+</div>

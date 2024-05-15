@@ -1,0 +1,78 @@
+@import "./../../../../../../assets/scss/colors.scss";
+@import "./../../../../../../assets/scss/mixin.scss";
+@import "./../../dashboard.component.scss";
+
+header {
+  @include containerPosition(space-between);
+  padding: .5rem;
+  border-bottom: 1px solid $border-button-main;
+}
+
+.header-img {
+  @include containerPosition(center);
+  padding: .5rem;
+
+  img {
+    @include image(cover, 14rem, 14rem);
+    border-radius: 2424px;
+  }
+}
+
+.generalContent {
+  padding: .5rem;
+  border-bottom: 1px solid $border-button-main;
+
+  div {
+    @include containerPosition(unset, center);
+    padding: .5rem;
+
+    &:first-child {
+      justify-content: space-between;
+    }
+
+    img {
+      @include image(unset, 1.5rem, 1.5rem);
+      padding-right: .5rem;
+    }
+  }
+}
+
+.contactDetails {
+  padding: .5rem;
+
+
+  div {
+    @include containerPosition(unset, center);
+    padding: .5rem;
+
+    &:first-child {
+      justify-content: space-between;
+    }
+
+    img {
+      @include image(unset, 1.5rem, 1.5rem);
+    }
+
+    .contactItems {
+      @include containerPosition(center, unset, column);
+    }
+
+
+    button {
+      margin-left: 42%;
+      outline: none;
+      background: linear-gradient(87.05deg, #0d4582 108.13%, #092747 229.29%);
+      padding: 10px 20px;
+      font-size: 13px;
+      color: #fff;
+      border-radius: 7px;
+      transition: 0.5s;
+      transition-property: box-shadow;
+
+      &:hover {
+        background: linear-gradient(87.05deg, #3A90EB 108.13%, #092747 229.29%);
+      }
+    }
+
+  }
+}

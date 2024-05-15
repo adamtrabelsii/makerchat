@@ -1,0 +1,188 @@
+$color_1: #303030;
+$color_2: #f5f5f5;
+$color_3: var(--link-auth-compontens);
+$color_4: var(--link-hover-auth-compontens);
+$font-family_1: 'Montserrat', sans-serif;
+$background-color_1: var(--bg-accent);
+
+@import "https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;700&display=swap";
+
+.authMain {
+  height: 100vh;
+  width: 100vw;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-color: $background-color_1;
+
+  .backgroundLoginImg {
+    position: absolute;
+    height: 100%;
+    width: 100%;
+  }
+
+  mat-card {
+    position: relative;
+    max-height: 60vh;
+    max-width: 53vw;
+    background: #F5F5F5;
+    box-shadow: 0px 0px 52px 34px rgba(0, 0, 0, 0.25);
+    border-radius: 47px;
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+
+  }
+
+  .cardContent {
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+    height: 100%;
+    width: 100%;
+  }
+
+  .imageWrapper {
+    object-fit: contain;
+    width: 40%;
+    height: 100%;
+    max-width: 100%;
+    max-height: 100%;
+    margin: 0;
+    padding: 0;
+
+    .recover {
+      transform: scale(1.2);
+    }
+  }
+
+  .image {
+    max-width: 100%;
+    max-height: 100%;
+  }
+
+  .formWrapper {
+    display: flex;
+    width: 60%;
+
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    font-size: 10%;
+    transform: scale(0.82);
+  }
+
+  mat-card-header {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: $font-family_1;
+    font-weight: 700;
+    font-size: 50px;
+    display: flex;
+    text-align: center;
+    background: linear-gradient(90.54deg, #3a90eb 0%, #092747 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    padding-bottom: 5%;
+    line-height: 100%;
+  }
+
+  mat-card-subtitle {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: unset;
+    display: flex;
+    font-family: $font-family_1;
+    font-weight: 300;
+    font-size: 21px;
+    line-height: 100%;
+    text-align: center;
+    letter-spacing: 0.01em;
+    color: $color_1;
+  }
+
+  mat-card-content {
+    font-size: small;
+    line-height: 100%;
+    max-height: 60vh;
+    max-width: 53vw;
+    font-family: $font-family_1;
+    font-weight: 300;
+    font-size: 16px;
+
+    mat-form-field {
+      width: 100%;
+    }
+
+    .button {
+      margin-top: 1rem;
+    }
+
+    .formLinks {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-block: 1rem;
+    }
+
+    .actionButton {
+      height: auto;
+      width: 35%;
+      border-radius: 4px !important;
+      padding: 0.625rem;
+      font-size: 1rem;
+      font-weight: 600;
+      letter-spacing: 0.15rem;
+      outline: none;
+      background: linear-gradient(90.54deg, #3a90eb 0%, #092747 100%);
+      border-radius: 7px;
+      color: $color_2;
+
+      &:hover {
+        opacity: 0.75;
+      }
+    }
+  }
+
+  a {
+    color: $color_3;
+
+    &:hover {
+      color: $color_4;
+    }
+  }
+}
+
+.yo {
+  display: inline-block;
+  align-items: left;
+  margin-left: 5%;
+  padding-top: 5%;
+}
+
+@media (max-width: 450px) {
+  .authMain {
+    mat-card {
+      padding: 0 !important;
+      width: 100% !important;
+      border-radius: unset !important;
+      height: 100vh;
+      justify-content: center;
+    }
+
+
+    .imageWrapper {
+      display: none;
+    }
+
+    mat-card-subtitle {
+      display: none;
+    }
+  }
+}

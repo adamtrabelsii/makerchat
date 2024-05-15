@@ -1,0 +1,59 @@
+<div class="authMain">
+  <img class="backgroundLoginImg" src="./../../../../assets/img/bg.png">
+  <mat-card>
+    <div class="cardContent">
+      <div class="imageWrapper">
+        <img class="image" src="./../../../../assets/img/register.png">
+      </div>
+      <div class="formWrapper">
+        <mat-card-header>
+          Sign up
+        </mat-card-header>
+        <mat-card-subtitle>
+          Create an account and <br> get started
+        </mat-card-subtitle>
+        <form (ngSubmit)="register()" [formGroup]="user">
+          <mat-card-content>
+
+            <mat-form-field appearance="fill">
+              <mat-label>Enter your username</mat-label>
+              <input matInput placeholder="Enter your Username" formControlName="username" required>
+              <mat-error *ngIf="user.invalid">{{getErrorMessage('username')}}</mat-error>
+            </mat-form-field>
+            <mat-form-field appearance="fill">
+              <mat-label>Enter your email</mat-label>
+              <input matInput placeholder="pat@example.com" formControlName="email" required>
+              <mat-error *ngIf="user.invalid">{{getErrorMessage('email')}}</mat-error>
+            </mat-form-field>
+            <mat-form-field appearance="fill">
+              <mat-label>Enter your password</mat-label>
+              <input matInput [type]="hide ? 'password' : 'text'" formControlName="password" required>
+              <mat-error *ngIf="user.invalid">{{getErrorMessage('password')}}</mat-error>
+              <button mat-icon-button matSuffix (click)="hide = !hide" [attr.aria-label]="'Hide password'"
+                [attr.aria-pressed]="hide">
+                <mat-icon>
+                  <img *ngIf="!hide" src="assets/svg/color_d1d2d3/visibility.svg">
+                  <img *ngIf="hide" src="assets/svg/color_d1d2d3/visibility_off.svg">
+                </mat-icon>
+              </button>
+            </mat-form-field>
+            <mat-checkbox formControlName="acceptTerms" style="font-weight: bold;">I agree to the <a
+                routerLink="/imprint">terms</a> and <a routerLink="/dataprotection">privacy
+                policy</a></mat-checkbox><br>
+            <button type="submit" [disabled]="!user.valid" class="actionButton enable submit" mat-raised-button
+              style="margin-bottom: 5%;">Next</button>
+            <div class="yo">
+              Already have an account? <br>
+              <a routerLink="/login" style=" color: #1d3f7b; font-weight: bold;">
+                Login</a>
+            </div>
+
+
+
+          </mat-card-content>
+        </form>
+      </div>
+    </div>
+  </mat-card>
+
+</div>

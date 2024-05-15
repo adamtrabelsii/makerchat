@@ -1,0 +1,57 @@
+<app-profile></app-profile>
+
+
+
+
+<ul>
+  <li>
+    <mat-accordion class="channels-accordion ">
+
+  <li *ngFor="let channel of channels">
+    <a (click)="navigateToRoute('/client/' + channel.channelId)">
+      <span *ngIf="!channel.locked">#</span>
+      <img *ngIf="channel.locked" src="assets/svg/color_939295/lock.svg"> {{ channel.channelName }}
+    </a>
+  </li>
+  </mat-accordion>
+  </li>
+</ul>
+<mat-divider></mat-divider>
+<ul>
+  <li>
+    <mat-accordion class="channels-accordion">
+      <mat-expansion-panel style="  height:420px;" hideToggle [expanded]="panelOpenState" (click)="togglePanel($event)">
+        <mat-expansion-panel-header>
+          <mat-panel-title>
+            <div class="channels-header-title">
+              <span>Direct Messages</span>
+              <img src="assets/svg/color_d1d2d3/{{panelOpenState ? 'expand_less.svg' : 'expand_more.svg'}}" alt="">
+            </div>
+          </mat-panel-title>
+        </mat-expansion-panel-header>
+        <p (click)="stopPropagation($event)">
+          <app-new-message></app-new-message>
+
+
+  <li *ngFor="let private of privates">
+    <a (click)="navigateToRoute('/client/' + private.channelId)">
+
+      <div class="user-container" style="position: relative;">
+        <img [src]="private.users | imgSrc: currentData.users">
+        <img *ngIf="private.users.length < 3 && isUserActive(private.users, currentData.users)"
+          src="assets/svg/color_008000/online.svg" class="online-status">
+        <img *ngIf="private.users.length < 3 && !isUserActive(private.users, currentData.users)"
+          src="assets/svg/color_008000/offline.svg" class="online-status">
+      </div> {{ private.users | messagePartner}}
+    </a>
+    <button class="btn-unset x" (click)="removeUser(private)">
+      <mat-icon>
+        <img src="assets/svg/color_d1d2d3/x.svg">
+      </mat-icon>
+    </button>
+  </li>
+  </p>
+  </mat-expansion-panel>
+  </mat-accordion>
+  </li>
+</ul>

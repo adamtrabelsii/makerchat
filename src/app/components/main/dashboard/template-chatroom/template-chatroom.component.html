@@ -1,0 +1,114 @@
+<div class="channel-messages" #scrollMe (scroll)="scrolled()">
+  <div class="channel-thread" *ngFor="let thread of data.threads; let t = index">
+
+    <mat-menu #emoji="matMenu" xPosition="before">
+      <ng-template matMenuContent>
+        <emoji-mart appClickStopPropagation (emojiSelect)="evaluateThread($event.emoji.native,t)" [i18n]="{
+                search: 'Search',
+                categories: { search: 'Search results', recent: 'Recently' }}"></emoji-mart>
+      </ng-template>
+    </mat-menu>
+
+
+    <div [ngClass]="{
+      'current-user-message': thread.userId === currentUser.toString(),
+      'other-user-message': thread.userId !== currentUser.toString()
+    }">
+
+      <a *ngIf="!(thread.userId | canClick) && thread.userId !== currentUser.toString()"><img
+          [src]="thread.userId | imgSrc: currentDataService.users" class="channel-thread-img" /></a>
+      <a (click)="navService.navToRightBar('profile/'+ thread.userId,route.parent);"
+        *ngIf="(thread.userId | canClick) && thread.userId !== currentUser.toString()"><img
+          [src]="thread.userId | imgSrc: currentDataService.users" class="channel-thread-img" /></a>
+      <div class="channel-thread-content">
+        <!-- This div gets *ngFor for all thread (load max 12 thread and scroll up for older thread) -->
+
+        <p class="thread-headline">
+          <a class="pointer a-name" *ngIf="!(thread.userId | canClick) && thread.userId !== currentUser.toString()">
+            <b>{{thread.userId | username }}</b>
+          </a>
+          <a class="pointer a-name" *ngIf="(thread.userId | canClick ) && thread.userId !== currentUser.toString()"
+            (click)="navService.navToRightBar('profile/'+ thread.userId,route.parent);"><b>{{ thread.userId | username
+              }} </b></a>
+          <span class="status" *ngIf="thread.userId !== currentUser.toString()">{{thread.userId | status }}</span>
+        </p>
+        <div class="row">
+          <p class='message' [innerHTML]=" thread.message">
+
+          </p>
+          <button class="btn-unset" [matMenuTriggerFor]=" reactMenu">
+
+            <img src="assets/img/reactMenu.png" alt="">
+
+          </button>
+        </div>
+
+
+
+        <mat-menu #reactMenu="matMenu" yPosition="above">
+          <div class="reactCard">
+
+            <button *ngIf="isInChannel() || data.collPath.includes('bookmarks')" class="btn-unset"
+              (click)="openThread(thread)" matTooltip="Open Threads in another bar." matTooltipPosition="above">
+              <img src="assets/svg/color_d1d2d3/threads.svg" />
+            </button>
+            <button class="btn-unset" [matMenuTriggerFor]="emoji">
+              <img src="assets/svg/color_d1d2d3/add_reaction.svg" matTooltip="Add reaction"
+                matTooltipPosition="above" />
+            </button>
+            <button *ngIf="!data.collPath.includes('bookmarks')" class="btn-unset" (click)="addBookmark(thread)"
+              matTooltip="Open Bookmarks in another bar." matTooltipPosition="above">
+              <img src="assets/svg/color_d1d2d3/bookmark.svg" />
+            </button>
+            <button *ngIf="data.collPath.includes('bookmarks')" class="btn-unset" (click)="deleteBookmark(thread.id)"
+              matTooltip="Delete bookmark" matTooltipPosition="above">
+              <img src="assets/svg/color_d1d2d3/bookmark_full.svg">
+            </button>
+            <button *ngIf=" thread.userId == currentUser.toString()" class="btn-unset" (click)="deleteThread(thread.id)"
+              matTooltip="Delete thread" matTooltipPosition="above">
+              <img src="assets/svg/color_d1d2d3/x.svg" />
+            </button>
+          </div>
+        </mat-menu>
+
+        <div *ngIf="thread.creationDate " class="time">{{thread.creationDate |
+          periodOfTime}}</div>
+
+        <button class="btn-unset" (click)="openBox(thread.img)" *ngIf="thread.img">
+          <img [src]="thread.img" alt="" class="post-image">
+        </button>
+
+        <p class="emoji-container" *ngIf="thread.reactions.length > 0">
+          <button class="btn-unset btn-current-emoji" *ngFor="let reaction of thread.reactions; let u = index"
+            (click)="evaluateThread(reaction.id, t)" matTooltip="{{reaction.users | username}} reacted like this."
+            matTooltipPosition="above">
+            <span>{{reaction.id}}</span>
+            <span>{{reaction.users.length}}</span>
+          </button>
+          <button class="btn-unset btn-current-emoji" [matMenuTriggerFor]="emoji">
+            <img class="add-reaction" src="assets/svg/color_d1d2d3/add_reaction.svg"></button>
+        </p>
+        <div *ngIf="isInChannel() && thread.comments > 0">
+          <button class="d-flex go-to-thread" (click)="openThread(thread)">
+            <div class="d-flex first-comments" *ngFor="let commentUser of thread.users">
+              <img [src]="commentUser | imgSrc: currentDataService.users" />
+            </div>
+            <span class="channel-thread-comments" *ngIf="thread.comments < 2">
+              {{thread.comments}} reply
+            </span>
+            <span class="channel-thread-comments" *ngIf="thread.comments > 1">
+              {{thread.comments}} replies
+            </span>
+            <span class="time-of-last-answer">
+              <span *ngIf="thread.comments > 1">Last reply</span>
+              {{thread.lastComment | periodOfTime}}
+            </span>
+            <span class="show-thread">Show thread</span>
+          </button>
+
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>

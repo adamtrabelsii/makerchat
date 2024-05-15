@@ -1,0 +1,34 @@
+<mat-card id="chatcard">
+  <div class="input-container">
+    <button class="btn-unset file" (click)="fileInput.click()">
+      <img src="assets/svg/color_939295/add.svg" alt="">
+      <input type="file" #fileInput style="display: none;" (change)="upload($event)">
+    </button>
+
+    <angular-editor #editor [(ngModel)]="message" [config]="editorConfig">
+      <textarea (keydown)="handleKeyDown($event)"></textarea>
+    </angular-editor>
+  </div>
+  <input #fInput style="visibility: hidden;" (change)="upload($event)" accept=".png,.jpg">
+
+  <div class="upload-image-container" *ngIf="imageURL">
+    <div>
+      <img [src]="imageURL" class="upload-img">
+      <div (click)="discardUpload()" class="close"><img src="assets/svg/color_d1d2d3/x.svg"></div>
+    </div>
+  </div>
+
+  <div class="under">
+
+    <button (click)="getMessage()" type="submit" class="send-btn" (keydown.enter)="getMessage()">
+      <img src="assets/svg/color_939295/send.svg" alt="">
+    </button>
+  </div>
+
+  <mat-menu #emoij="matMenu" xPosition="before">
+    <emoji-mart appClickStopPropagation (emojiSelect)="handleClick($event)" [i18n]="{
+        search: 'Recherche',
+        categories: { search: 'Résultats de recherche', recent: 'Récents' }}">
+    </emoji-mart>
+  </mat-menu>
+</mat-card>

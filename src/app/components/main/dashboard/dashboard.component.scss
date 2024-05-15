@@ -1,0 +1,469 @@
+@import "../../../../assets/scss/colors.scss";
+@import "../../../../assets/scss/mixin.scss";
+
+//for dashboard
+.main-header {
+  font-size: large;
+  font-weight: bold;
+  @include containerPosition(space-between, center);
+  height: 4.75rem;
+  background-color: $bg-accent;
+  border-bottom: 1px solid $border-button-main;
+  padding-inline: 1rem;
+  position: fixed;
+  width: 100%;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 100;
+}
+
+img {
+  border-radius: 20px;
+
+}
+
+.main-container {
+  height: 100vh;
+  overflow-x: hidden;
+  background-color: $bg-color-main;
+  padding-top: 4.75rem;
+
+  .mat-drawer-container {
+    /* Add the following styles to position the router outlet below the main header */
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: -1;
+  }
+}
+
+.workspace-bar {
+  width: clamp(12.5rem, 20%, 16.25rem);
+  background-color: $bg-color-secondary;
+  color: $color-secondary;
+}
+
+.thread-bar {
+  width: 35%;
+  background-color: $bg-color-main;
+}
+
+.bar-layout {
+  @include containerPosition(space-between, unset, column);
+  height: 100%;
+}
+
+// for thread-bar and channel-bar
+header {
+  border-bottom: 1px solid $border-button-main;
+  @include containerPosition(space-between, center);
+  padding: .5rem 1rem;
+  max-height: 32px;
+
+  .bar-header {
+    @include containerPosition(unset, center);
+    width: 100%;
+
+    .header-headline {
+      @include containerPosition(unset, center);
+      @include noBorderWithRadius(.5rem);
+      padding-inline: .5rem;
+
+    }
+
+    h3 {
+      margin-right: 0.5rem !important;
+      font-size: 0.85rem;
+    }
+  }
+
+  .close-thread-btn {
+    border-radius: .5rem;
+
+    img {
+      @include image(cover, 1.5rem, 1.5rem);
+    }
+
+    &:hover {
+      background-color: $bg-color-hover;
+    }
+  }
+}
+
+.channel-messages {
+  height: calc(100% - 2rem);
+  padding-top: 2rem;
+}
+
+.post-image {
+  @include image(cover);
+  @include border(1px, solid, $border-button-main, 1rem);
+  max-width: 200px;
+  max-height: 200px;
+  padding: 0.5rem;
+  display: block;
+}
+
+.channel-thread {
+  position: static;
+  display: flex;
+  gap: .5rem;
+  padding: .5rem 1.5rem;
+
+
+
+  &:hover {
+    background-color: $bg-color-hover;
+
+    .thread-options {
+      display: inline;
+    }
+  }
+
+  .thread-options {
+    @include positionAbsolute(-1rem, 0);
+    @include border(1px, solid, $border-button-main, 0.5rem);
+    display: none;
+    background-color: $bg-color-main;
+    padding: .3rem 1rem;
+    gap: 1rem;
+
+    button {
+      img {
+        @include image(cover, 1.25rem, 1.25rem);
+      }
+    }
+  }
+
+  .channel-thread-img {
+    @include image(cover, 2.5rem, 2.5rem);
+    border-radius: 20px;
+  }
+
+  .channel-thread-content {
+    word-break: break-word;
+    width: 100%;
+
+
+
+    .thread-headline {
+      display: flex;
+      gap: 0.6rem;
+
+      .span-time {
+        color: $color-secondary;
+        font-size: .725rem;
+
+      }
+
+
+    }
+
+    .btn-current-emoji {
+      background-color: $bg-color-light;
+      color: $color-main;
+      padding: 2px 4px;
+      border-radius: .5rem;
+      border: 1px solid transparent;
+
+      &:hover {
+        $bg-color: $bg-accent;
+        border: 1px solid $color-secondary;
+      }
+    }
+
+    .add-reaction {
+      @include containerSize(1rem, 1rem);
+      display: block;
+    }
+  }
+}
+
+.emoji-container {
+  display: flex;
+  gap: .3rem;
+}
+
+.workspace-btn {
+  background: none;
+  border: none;
+  padding: 0;
+
+
+  color: $color-main;
+  cursor: pointer;
+
+  img {
+    display: block;
+    height: 1.5rem;
+    width: 1.5rem;
+  }
+
+  &:hover {
+    background-color: $bg-color-hover;
+  }
+
+  margin-right: 1rem;
+}
+
+.private-header-imgs {
+  @include containerPosition(unset, center);
+
+
+  h2 {
+    margin-left: .5rem !important;
+  }
+}
+
+.img-header-partner {
+  @include image(cover, 1.5rem, 1.5rem);
+  @include noBorderWithRadius(4px);
+  border-radius: 20px;
+  transform: scale(1.3);
+
+}
+
+.btn-create-channel {
+  color: $color-main;
+  font-weight: 700;
+  border: 1px solid $color-secondary;
+  border-radius: 4px;
+  padding: 0.4rem 1rem;
+  background-color: $bg-color-main;
+
+  &:hover {
+    filter: brightness(1.1);
+  }
+}
+
+.btn-main-channel {
+  background-color: $bg-clr-green-accent;
+  padding: 1rem 4rem;
+  font-size: 1.2rem;
+
+  &:hover {
+    filter: brightness(1.1);
+  }
+}
+
+.container-main-btn {
+  @include containerPosition(center);
+  margin-top: 1.5rem;
+}
+
+.search {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 5%;
+
+  .over-container {
+    display: flex;
+    width: 90%;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    z-index: 6;
+    background-color: #D7D7D7;
+    box-shadow: 0px 4px 4px rgba(0, 0, 0, 0.25);
+    border-radius: 33px;
+
+    .header-container {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+
+
+
+      .search-container {
+        @include containerPosition(unset, center);
+        font-size: 16px;
+        padding: 2%;
+        align-items: center;
+        justify-content: center;
+
+
+
+        p {
+          margin: 0;
+        }
+
+        input {
+          width: 100%;
+          background-color: transparent;
+          outline: none;
+          color: #414141;
+          font-weight: bold;
+          border: none;
+          color: $color-main;
+
+
+          &::placeholder {
+            opacity: 100;
+            color: #414141;
+            font-weight: 500;
+          }
+        }
+
+        img {
+          width: 20px;
+          align-items: flex-end;
+        }
+
+
+      }
+    }
+  }
+
+}
+
+
+.select-user {
+  width: auto;
+  height: auto;
+  @include containerPosition(center, center);
+  background: $bg-color-hover;
+  padding: 2px;
+  border-radius: 10px;
+
+
+  div {
+    @include containerPosition(unset, center);
+    margin-right: 15px;
+
+
+    p {
+      margin: 0;
+
+
+    }
+  }
+}
+
+.select-user-list {
+  @include containerPosition(unset, center);
+  margin: 0 10px;
+  background-color: #D7D7D7;
+
+}
+
+.x-icon {
+  mat-icon {
+    img {
+      height: 100%;
+      width: 100%;
+    }
+  }
+
+  &:hover {
+    mat-icon {
+      color: $color-main;
+    }
+
+    background-color: $bg-color-hover;
+    cursor: pointer;
+  }
+}
+
+.search-user-list-container {
+
+  @include positionAbsolute(-10px, 15px, unset, 15px);
+  @include border(1px, solid, $border-button-main);
+  height: auto;
+  top: 70px;
+  z-index: 5;
+  background-color: #D7D7D7;
+  border-radius: 10%;
+  box-shadow: var(--mdc-dialog-container-elevation, 0px 11px 15px -7px rgba(0, 0, 0, 0.2), 0px 24px 38px 3px rgba(0, 0, 0, 0.14), 0px 9px 46px 8px rgba(0, 0, 0, 0.12));
+
+}
+
+.search-user-list {
+
+
+
+  div {
+    display: flex;
+    background-color: #D7D7D7;
+
+    align-items: center;
+    padding: 5px 0;
+    cursor: pointer;
+    margin: 2%;
+  }
+
+  p {
+    margin: 0;
+  }
+}
+
+.user-image {
+  @include image(cover, 24px, 24px);
+  margin-right: 10px;
+  margin-left: 10px;
+  border-radius: 5px;
+}
+
+.div-btn-load-more {
+  @include containerPosition(center);
+  width: 100%;
+  padding-block: .5rem;
+
+  button {
+    color: #d1d2d3;
+    border: 1px solid $border-button-main;
+    border-radius: 5px;
+    padding: 10px;
+  }
+}
+
+.a-name {
+  color: $color-main;
+
+  &:hover {
+    text-decoration: underline 1px solid $color-main !important;
+  }
+}
+
+.channel-bar {
+  margin-top: 110%;
+}
+
+@media (max-width: 1000px) {
+  .max-title {
+    text-overflow: ellipsis;
+    overflow: hidden;
+    max-width: 100px;
+
+    height: 2rem;
+
+  }
+
+  .workspace-bar {
+    width: 50%;
+  }
+
+  .thread-bar {
+    width: 50%;
+  }
+}
+
+@media(max-width: 720px) {
+  .thread-bar {
+    width: 100%;
+  }
+}
+
+@media(max-width: 500px) {
+  .workspace-bar {
+    width: 100%;
+    padding-inline: 1rem;
+  }
+
+  .btn-header-search {
+    display: none;
+  }
+}

@@ -1,0 +1,187 @@
+@import "../../../../../../assets/scss/colors.scss";
+@import "../../dashboard.component.scss";
+@import "../../../../../../assets/scss/mixin.scss";
+
+
+
+
+.show-thread {
+  display: none;
+}
+
+.channel-thread-comments {
+  color: $color-link;
+  font-weight: 700;
+}
+
+.main-header {
+  display: flex;
+  font-weight: bolder;
+  @include containerPosition(space-between, center);
+  height: 4.75rem;
+  background-color: $bg-accent;
+  border-bottom: 1px solid $border-button-main;
+  padding-inline: 1rem;
+  position: fixed;
+  top: 0;
+  left: 14%;
+  right: 0;
+  z-index: 100;
+
+  &.left-bar-closed {
+    position: fixed;
+    left: 0;
+    margin-left: 0;
+
+  }
+
+}
+
+
+
+.go-to-thread {
+  @include containerPosition(unset, center);
+  @include border(1px, solid, transparent, 0.5rem);
+  width: 100%;
+
+  cursor: pointer;
+  gap: .5rem;
+  background: unset;
+  padding-block: .2rem;
+  padding-inline: 1rem;
+  color: $color-main;
+
+  img {
+
+    @include image(cover, 1.5rem, 1.5rem);
+
+  }
+
+  &:hover {
+    @include border(1px, solid, $border-button-main);
+    background-color: $bg-color-main;
+
+    .time-of-last-answer {
+      display: none;
+    }
+
+    .show-thread {
+      display: unset;
+    }
+  }
+}
+
+
+
+.channel-members {
+  position: fixed;
+  top: 1.3rem;
+  left: 44%;
+  transform: scale(1.4);
+  margin-left: 50rem;
+
+  @include containerPosition(unset, center);
+  @include border(1px, solid, $border-button-main, .5rem);
+
+  .image {
+
+    height: 24px;
+    width: auto;
+  }
+
+
+
+  button {
+    &:hover {
+      background-color: $bg-color-hover;
+    }
+  }
+}
+
+.btn-members {
+
+  @include containerPosition(unset, center);
+  border-top-left-radius: .5rem;
+  border-bottom-left-radius: .5rem;
+  gap: 1px;
+  border-right: 1px solid $border-button-main;
+  padding-block: .3rem;
+
+  img {
+    filter: drop-shadow(4px 4px 15px rgba(154, 81, 48, 0.05)) drop-shadow(2px 2px 10px rgba(154, 81, 48, 0.1)) drop-shadow(1px 1px 50px rgba(154, 81, 48, 0.15));
+    margin-right: -0.25rem;
+
+
+  }
+
+  span {
+    color: $color-main;
+    font-weight: 700;
+    white-space: nowrap;
+    padding-inline: .7rem;
+  }
+}
+
+.btn-add-member {
+
+  border-top-right-radius: .5rem;
+  border-bottom-right-radius: .5rem;
+  padding-block: .3rem;
+  padding-inline: .5rem;
+
+}
+
+.call-container {
+  position: fixed;
+  top: 0.5rem;
+  left: 40%;
+  transform: scale(0.7);
+  margin-left: 50rem;
+
+  .call-btn {
+    width: 10px;
+    height: 10px;
+
+  }
+}
+
+.add-bookmark-container {
+  @include containerPosition(unset, center);
+  background-color: $bg-color-main;
+  border-bottom: 1px solid $border-button-main;
+  padding-block: .75rem;
+  padding-inline: 1rem;
+
+  img {
+    @include image(cover, 1rem, 1rem);
+    border-radius: 20px;
+  }
+
+  div {
+    @include containerPosition(unset, center);
+
+    &:hover {
+      background-color: $bg-color-hover;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+
+    a {
+      @include containerPosition(flex, center);
+
+      img {
+        margin-right: 0.25rem;
+
+
+      }
+    }
+
+    p {
+      @include containerPosition(unset, center);
+      margin: 0 !important;
+      font-size: 12px;
+      color: $color-secondary;
+    }
+  }
+
+}

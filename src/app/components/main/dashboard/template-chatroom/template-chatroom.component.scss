@@ -1,0 +1,104 @@
+@import "../../../../../assets/scss/colors.scss";
+@import "../dashboard.component.scss";
+@import "../../../../../assets/scss/mixin.scss";
+@import "../mat-drawer-content/channel-bar/channel-bar.component.scss";
+@import "../mat-drawer-right/thread-bar/thread-bar.component.scss";
+@import "../mat-drawer-right/bookmarks-bar/bookmarks-bar.component.scss";
+
+
+
+.other-user-message {
+  box-sizing: border-box;
+  display: flex;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 20px;
+
+
+  .row {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+
+    button {
+      transform: scale(0.8);
+    }
+
+
+  }
+
+
+  .message {
+
+    color: #FFFFFF;
+    width: fit-content;
+    max-width: 60%;
+    padding: 10px;
+    background: linear-gradient(90.54deg, #3A91ED 0%, #072443 100%);
+    box-shadow: 10px 10px 25px rgba(42, 139, 242, 0.1), 15px 15px 35px rgba(42, 139, 242, 0.05), 10px 10px 50px rgba(42, 139, 242, 0.1);
+    border-radius: 0px 10px 10px 10px;
+  }
+}
+
+.current-user-message {
+
+  gap: 20px;
+  max-width: 60%;
+  margin-left: auto;
+
+
+  .time {
+    align-items: flex-end;
+    text-align: right;
+  }
+
+
+  .row {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    flex-direction: row-reverse;
+
+    button {
+      transform: scale(0.8);
+    }
+  }
+
+  .message {
+
+    position: relative;
+    align-items: flex-end;
+    background: #FFFFFF;
+    padding: 10px;
+    border: 1px solid rgba(112, 124, 151, 0.25);
+    box-shadow: 10px 10px 25px rgba(112, 124, 151, 0.05), 15px 15px 35px rgba(112, 124, 151, 0.05);
+    border-radius: 0px 10px 0px 10px;
+
+
+  }
+
+  .status {
+
+    font-weight: light;
+  }
+
+
+}
+
+.reactCard {
+  display: flex;
+  justify-content: space-between;
+  width: 100%;
+  background-color: #EBEBEB;
+  right: 30px;
+
+  button {
+    padding: 0.5rem; // Adjust the padding to make the buttons smaller
+
+    img {
+      width: 15px; // Adjust the width to make the icons smaller
+      height: 15px; // Adjust the height to make the icons smaller
+    }
+
+
+  }
+}

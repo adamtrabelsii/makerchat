@@ -1,0 +1,55 @@
+<div>
+  <img src="assets/img/bg2.png" alt="" class="background">
+  <nav>
+    <div class="navbar">
+      <div class="logo">
+        <button class="btn-unset" (click)="navigateToWelcome()">
+          <img src="assets/img/logo.png" alt="Logo">
+        </button>
+      </div>
+      <div class="links">
+
+        <a (click)="navigateToWhy()" class="navbar-link">Why Maker Chat?</a>
+        <a (click)="navigateToContact()" class="navbar-link" style="text-decoration: underline;">Contact</a>
+
+      </div>
+      <div class="buttons">
+        <a (click)="navigateToLogin()" class="signin">Sign In</a>
+        <a (click)="navigateToRegistration()" class="get-started">Get Started </a>
+      </div>
+    </div>
+  </nav>
+
+
+
+  <section class="main-section">
+    <div class="content">
+      <div>
+        <div class="title">
+          CONTACT US
+        </div>
+        <div class="form">
+          <form action="https://formcarry.com/s/CMa8TZoYfL" method="POST" accept-charset="UTF-8">
+            <div style="display: inline-flex;">
+              <label for="name">Name</label>
+              <input type="text" name="name" placeholder="Type your name">
+            </div><br>
+            <div style="display: inline-flex;">
+              <label for="email">Email</label>
+              <input type="email" name="email" placeholder="Type your email">
+            </div><br>
+            <div style="display: inline-flex;">
+              <label for="report">Report</label>
+              <textarea name="report" placeholder="Type something here"></textarea>
+            </div>
+            <button class="shadow__btn btn-unset" type="submit"> Send</button>
+          </form>
+
+
+        </div>
+      </div>
+      <img src="assets/img/icon3.png">
+    </div>
+
+  </section>
+</div>

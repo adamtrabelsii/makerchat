@@ -1,0 +1,56 @@
+<div>
+  <img src="assets/img/bg2.png" alt="" class="background">
+  <nav>
+    <div class="navbar">
+      <div class="logo">
+        <button class="btn-unset" (click)="navigateToWelcome()">
+          <img src="assets/img/logo.png" alt="Logo">
+        </button>
+      </div>
+      <div class="links">
+
+        <a (click)="navigateToWhy()" class="navbar-link" style="text-decoration: underline;">Why Maker Chat?</a>
+        <a (click)="navigateToContact()" class="navbar-link">Contact</a>
+
+      </div>
+      <div class="buttons">
+        <a (click)="navigateToLogin()" class="signin">Sign In</a>
+        <a (click)="navigateToRegistration()" class="get-started">Get Started </a>
+      </div>
+    </div>
+  </nav>
+
+
+
+  <section class="main-section">
+    <div class="content">
+
+      <div class="title">
+        Why Maker Chat ?
+      </div>
+      <p>
+        Our community chat is designed to be user-friendly and easy to navigate, so you can quickly<br>
+        find the information you need and connect with others in your field. Join discussions on<br>
+        topics such as 3D modeling, printing, and production techniques, or share your own insights<br>
+        and experiences with the community.<br>
+      </p>
+      <div class="additionalText" *ngIf="showAdditionalText">
+        <p>
+          With our platform, you'll have access to a diverse network of professionals from all over the <br>
+          world. Whether you're looking to collaborate on a project, find new clients, or simply stay<br>
+          informed about industry developments, our community chat has everything you need to <br>
+          succeed as a 3D designer or manufacturer.<br>
+          So, why wait? Join our community chat today and start connecting with others in your field.<br>
+          We can't wait to see what you'll create!<br>
+        </p>
+      </div>
+
+      <a (click)="readMore()" ngModel="read" class="shadow__btn">Read More</a>
+    </div>
+    <img src="assets/img/icon4.png">
+
+
+
+
+  </section>
+</div>

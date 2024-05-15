@@ -1,0 +1,77 @@
+<div class="bar-layout">
+  <div class="top">
+    <div class="main-header" [ngClass]="{ 'left-bar-closed': leftSideBar }">
+      <header>
+        <div class="bar-header">
+          <button (click)="toggleLeftSidebar()" class="workspace-btn">
+            <img *ngIf="leftSideBar" src="assets/svg/color_d1d2d3/left_panel_open.svg">
+            <img *ngIf="!leftSideBar" src="assets/svg/color_d1d2d3/left_panel_close.svg">
+          </button>
+
+          <button class="workspace-btn header-headline" *ngIf="channel.category == 'channel'"
+            (click)="openDialogChannelInfo(0)">
+
+            <h2 *ngIf="!channel.locked"></h2>
+            <div *ngIf="channel.locked"><img src="assets/svg/color_d1d2d3/lock.svg"></div>
+            <h2 class="max-title" style="  font-weight: 700 !important;
+            font-size: 23px !important;">
+              #{{channel.channelName}}</h2>
+          </button>
+          <button class="workspace-btn header-headline" *ngIf="channel.category == 'private'">
+            <div class="private-header-imgs">
+              <div *ngFor="let user of channel.users">
+                <img *ngIf="user != currentUser.id" [src]="user | imgSrc: currentDataService.users" alt=""
+                  class="img-header-partner" />
+              </div>
+              <h2 style="  font-weight: 700 !important;
+              font-size: 23px !important;">{{channel.users | messagePartner}}</h2>
+
+            </div>
+
+
+          </button>
+        </div>
+        <div class="header-right">
+          <div class="channel-members" *ngIf="channel.category == 'channel'">
+            <button class="btn-unset btn-members" (click)="openDialogChannelInfo(1)">
+              <div *ngFor="let user of channel.users.slice(0, mobileQuery.matches ? 1 : 3);">
+                <img *ngIf="user != currentUser.id" [src]="user | imgSrc: currentDataService.users" alt=""
+                  class="img-header-partner" />
+
+              </div>
+
+
+              <img class="image" style="transform: scale(1.3);" src="assets/img/points.png" alt="">
+
+            </button>
+
+          </div>
+          <div *ngIf="channel.category == 'private'" class="call-container">
+            <button class="call btn-unset" (click)="openCallDialog()">
+              <img src="assets/img/call.png" alt="">
+            </button>
+            <button class="call btn-unset" style="margin-left: 15px;"> <img src="assets/img/more.png" alt=""></button>
+          </div>
+        </div>
+
+      </header>
+    </div>
+
+  </div>
+
+  <div class="div-btn-load-more" *ngIf="moreToLoad">
+    <button class="btn-unset" (click)="nextQuery()">Load More</button>
+  </div>
+
+  <app-template-chatroom [data]="{
+        collPath: this.collPath,
+        threads: this.threads,
+        currentUser: this.currentUser,
+        channelId: this.channelId,
+        isFirstLoaded: this.isFirstLoad
+    }" style="flex: 1;
+    overflow: auto;"></app-template-chatroom>
+  <app-message-editor *ngIf="isInChannel()" [collectionPath]="collPath" [thread]="true"></app-message-editor>
+
+
+</div>

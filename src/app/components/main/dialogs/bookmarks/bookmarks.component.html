@@ -1,0 +1,14 @@
+<form class="bookmarks-container">
+
+  <input [(ngModel)]="link" name="link" matInput required>
+
+  <input [(ngModel)]="linkName" name="link" matInput placeholder="Title..." required>
+
+  <div>
+
+    <div class="button">
+      <button mat-flat-button [disabled]="link.length == 0 || linkName.length == 0" (click)="addBookmark()">Add
+        bookmark</button>
+    </div>
+  </div>
+</form>

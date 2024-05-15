@@ -1,0 +1,127 @@
+@import "../../../../../assets/scss/colors.scss";
+@import "node_modules/@ctrl/ngx-emoji-mart/picker.css";
+
+.header {
+  background-color: gray;
+}
+
+textarea {
+  margin-top: 10px;
+  border: none;
+  outline: none;
+  resize: none;
+  width: 100%;
+  height: 100%;
+
+}
+
+#chatcard {
+  background-color: #DEDEDE;
+  color: $color-main;
+  margin: 1rem;
+  border-radius: 200px;
+
+
+  input {
+    display: none;
+
+  }
+
+
+}
+
+.material-icons {
+  cursor: pointer;
+}
+
+mat-card-content {
+  background-color: white;
+}
+
+.card {
+  margin-left: 30px;
+}
+
+.under {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.send-btn {
+  border: none;
+  background: linear-gradient(90.54deg, #3A90EB 0%, #092747 100%);
+
+  box-shadow: 4px 4px 25px rgba(42, 139, 242, 0.15), 2px 2px 25px rgba(42, 139, 242, 0.05), 4px 6px 10px rgba(42, 139, 242, 0.15);
+  height: 33.45px;
+  width: 36.13px;
+  border-radius: 100%;
+  margin-right: 20px;
+  margin-bottom: 8px;
+
+  img {
+    height: 24px;
+    width: 24px;
+  }
+
+  &:hover {
+    filter: brightness(180%);
+  }
+}
+
+.input-container {
+  display: flex;
+  align-items: center;
+
+}
+
+.file {
+  border: none;
+  background: linear-gradient(90.54deg, #3A90EB 0%, #092747 100%);
+  box-shadow: 4px 4px 25px rgba(42, 139, 242, 0.15), 2px 2px 25px rgba(42, 139, 242, 0.05), 4px 6px 10px rgba(42, 139, 242, 0.15);
+  height: 33.45px;
+  width: 36.13px;
+  border-radius: 100%;
+  margin-left: 20px;
+
+}
+
+
+
+
+
+.upload-img {
+  max-height: 80px;
+  max-width: 80px;
+
+
+  align-items: center;
+  justify-content: flex-end;
+}
+
+.angular-editor-toolbar {
+  background: unset !important;
+}
+
+angular-editor {
+  flex-grow: 1;
+  margin-left: 10px;
+  max-width: 90%;
+}
+
+.close {
+  position: absolute;
+  bottom: 10px;
+  left: 5px;
+  height: 24px;
+  width: 24px;
+  font-size: 26px;
+  padding: 4px;
+  background-color: $bg-color-hover;
+  border-radius: 50%;
+
+  &:hover {
+    cursor: pointer;
+    background-color: black;
+  }
+
+}

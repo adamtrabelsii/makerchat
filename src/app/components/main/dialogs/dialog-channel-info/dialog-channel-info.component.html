@@ -1,0 +1,24 @@
+<div class="dialog-channel-info-container">
+  <button class="btn-unset btn-close" (click)="dialogRef.close()"><img src="assets/svg/color_d1d2d3/x.svg"></button>
+  <div class="channel-info-title">
+    <h2 *ngIf="!channel.locked">#</h2>
+    <div *ngIf="channel.locked"><img src="assets/svg/color_d1d2d3/lock.svg"></div>
+    <h2 class="max-title">{{channel.channelName}}</h2>
+  </div>
+  <mat-tab-group mat-stretch-tabs="false" mat-align-tabs="start" [selectedIndex]="selectNo">
+
+    <mat-tab label="Members">
+      <div class="info-users">
+        <mat-list>
+
+          <mat-list-item *ngFor="let user of channel.users" (click)="showProfile(user)">
+            <mat-icon matListItemIcon><img class="img-icon" [src]="user | imgSrc: currentDataService.users"></mat-icon>
+            <div matListItemTitle>{{user | username}}</div>
+          </mat-list-item>
+        </mat-list>
+
+      </div>
+    </mat-tab>
+  </mat-tab-group>
+
+</div>
